@@ -49,6 +49,8 @@ jobs:
             linux/arm64
             linux/ppc64le
             linux/s390x
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
           tags: |
             xjasonlyu/kea:latest
             ghcr.io/xjasonlyu/kea:latest
