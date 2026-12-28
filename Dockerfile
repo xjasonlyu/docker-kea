@@ -1,4 +1,4 @@
-FROM alpine:latest
+FROM alpine:3.25.0
 LABEL org.opencontainers.image.source="https://github.com/xjasonlyu/docker-kea-dhcp4"
 
 RUN apk add --no-cache kea-dhcp4 \

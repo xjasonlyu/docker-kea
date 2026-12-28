@@ -1,4 +1,3 @@
-version: '3'
 services:
   kea-dhcp4:
     image: xjasonlyu/kea-dhcp4:latest
