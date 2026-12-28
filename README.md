@@ -6,6 +6,6 @@ Kea is the next generation of DHCP software developed by ISC. It supports both D
 
 Kea runs as the `kea` user (`100:101`) instead of root.
 
-- The configuration files must be readable by this user.
+- The configuration files must be readable by this user, and writable if you use the `config-write` command.
 - The containers need the `NET_RAW` and `NET_BIND_SERVICE` capabilities, which Docker grants by default. Add them back if you use `cap_drop: ALL`.
 - The `no-new-privileges` option is not supported.
