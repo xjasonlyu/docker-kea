@@ -33,6 +33,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and Push
+        id: build
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           push: true
@@ -47,3 +48,12 @@ jobs:
           tags: |
             xjasonlyu/kea:latest
             ghcr.io/xjasonlyu/kea:latest
+
+      - name: Tag Kea version
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          version=$(docker run --rm "xjasonlyu/kea@$DIGEST" kea-dhcp4 -v)
+          for image in xjasonlyu/kea ghcr.io/xjasonlyu/kea; do
+            docker buildx imagetools create --tag "$image:$version" "$image@$DIGEST"
+          done
