@@ -20,7 +20,6 @@ jobs:
         id: metadata
         uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
 
-      # Major updates are left for manual review.
       - name: Merge pull request
         id: merge
         if: steps.metadata.outputs.update-type != 'version-update:semver-major'
@@ -29,8 +28,7 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: gh pr merge "$PR_NUMBER" --squash --match-head-commit "$HEAD_SHA"
 
-      # Merges made with GITHUB_TOKEN do not trigger push workflows, so the
-      # image build has to be started explicitly.
+      # GITHUB_TOKEN merges don't trigger push workflows.
       - name: Publish image
         if: steps.merge.outcome == 'success' && steps.metadata.outputs.package-ecosystem == 'docker'
         run: gh workflow run docker.yml --ref master
