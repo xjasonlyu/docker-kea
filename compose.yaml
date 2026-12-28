@@ -1,8 +1,24 @@
 services:
   kea-dhcp4:
-    image: xjasonlyu/kea-dhcp4:latest
+    image: xjasonlyu/kea:latest
+    network_mode: host
+    restart: unless-stopped
     volumes:
       - ./kea-dhcp4.conf:/etc/kea/kea-dhcp4.conf
-    restart: always
+      - ./leases:/var/lib/kea
+    command:
+      - kea-dhcp4
+      - -c
+      - /etc/kea/kea-dhcp4.conf
+
+  kea-dhcp6:
+    image: xjasonlyu/kea:latest
     network_mode: host
-    container_name: kea-dhcp4
+    restart: unless-stopped
+    volumes:
+      - ./kea-dhcp6.conf:/etc/kea/kea-dhcp6.conf
+      - ./leases:/var/lib/kea
+    command:
+      - kea-dhcp6
+      - -c
+      - /etc/kea/kea-dhcp6.conf

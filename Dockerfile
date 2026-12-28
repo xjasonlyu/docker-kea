@@ -1,8 +1,11 @@
 FROM alpine:3.25.0
-LABEL org.opencontainers.image.source="https://github.com/xjasonlyu/docker-kea-dhcp4"
+LABEL org.opencontainers.image.source="https://github.com/xjasonlyu/docker-kea"
 
-RUN apk add --no-cache kea-dhcp4 \
-	&& mkdir -p /run/kea
+RUN apk add --no-cache \
+	kea-dhcp4 \
+	kea-dhcp6 \
+	&& mkdir -p -m 750 /run/kea
 
-ENTRYPOINT [ "/usr/sbin/kea-dhcp4" ]
-CMD [ "-c", "/etc/kea/kea-dhcp4.conf" ]
+ENV KEA_PIDFILE_DIR=/dev/shm
+
+CMD [ "kea-dhcp4", "-c", "/etc/kea/kea-dhcp4.conf" ]
